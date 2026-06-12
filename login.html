@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login Page</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="login-container">
+        <img src="logo.png" alt="CodeyGen Logo" class="logo">
+
+        <h1>Login</h1>
+
+        <form id="loginForm">
+
+            <input
+                type="email"
+                id="email"
+                placeholder="Email"
+                required
+            >
+
+            <input
+                type="password"
+                id="password"
+                placeholder="Password"
+                required
+            >
+
+            <button type="submit">
+                Login
+            </button>
+
+            <a href="#">
+                Forgot Password?
+            </a>
+
+        </form>
+    </div>
+
+    <script>
+
+        const loginForm =
+            document.getElementById("loginForm");
+
+        loginForm.addEventListener(
+            "submit",
+            function(event) {
+
+                event.preventDefault();
+
+                const email =
+                    document.getElementById("email").value;
+
+                const password =
+                    document.getElementById("password").value;
+
+                let users =
+                    JSON.parse(localStorage.getItem("users"))
+                    || {};
+
+                if (!(email in users)) {
+
+                    alert("Email not found");
+
+                }
+                else if (
+                    users[email] !== password
+                ) {
+
+                    alert("Wrong password");
+
+                }
+                else {
+
+                    alert("Login Successful");
+
+                    window.location.href =
+                        "dashboard.html";
+
+                }
+            }
+        );
+
+    </script>
+
+</body>
+</html>

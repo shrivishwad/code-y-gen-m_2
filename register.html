@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="login-container">
+        <img src="logo.png" alt="CodeyGen Logo" class="logo">
+
+        <h1>Register</h1>
+
+        <form id="registerForm">
+
+            <input type="email"
+                   id="email"
+                   placeholder="Email"
+                   required>
+
+            <input type="password"
+                   id="password"
+                   placeholder="Password"
+                   required>
+
+            <input type="password"
+                   id="confirmPassword"
+                   placeholder="Confirm Password"
+                   required>
+
+            <button type="submit">
+                Register
+            </button>
+
+        </form>
+
+        <br>
+
+        <a href="login.html">
+            Already have an account? Login
+        </a>
+
+    </div>
+    <script src="users.js"></script>
+    <script>
+
+        const registerForm =
+            document.getElementById("registerForm");
+
+        registerForm.addEventListener(
+            "submit",
+            function(event) {
+
+                event.preventDefault();
+
+                const email =
+                    document.getElementById("email").value;
+
+                const password =
+                    document.getElementById("password").value;
+
+                const confirmPassword =
+                    document.getElementById("confirmPassword").value;
+
+                if (password !== confirmPassword) {
+                    alert("Passwords do not match");
+                    return;
+                }
+
+                let users =
+                    JSON.parse(localStorage.getItem("users"))
+                    || {};
+
+                if (email in users) {
+                    alert("Email already registered");
+                    return;
+                }
+
+                users[email] = password;
+
+                localStorage.setItem(
+                    "users",
+                    JSON.stringify(users)
+                );
+
+                alert("Registration Successful!");
+
+                window.location.href = "login.html";
+            }
+        );
+
+    </script>
+
+</body>
+</html>
